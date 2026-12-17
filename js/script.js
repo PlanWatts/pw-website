@@ -115,6 +115,53 @@
   applyI18n();
   start();
 
+  function scaleFlow() {
+    var wrap = document.querySelector('.pw-flow-scale');
+    var flow = wrap && wrap.querySelector('.flow');
+    if (!wrap || !flow) return;
+    flow.style.transform = 'none';
+    wrap.style.height = '';
+    var designW = 980;
+    var fullH = flow.offsetHeight || 392;
+    var available = wrap.clientWidth;
+    if (!available) return;
+    var scale = Math.min(1, available / designW);
+    flow.style.transformOrigin = 'top left';
+    flow.style.transform = 'scale(' + scale + ')';
+    wrap.style.height = Math.ceil(fullH * scale) + 'px';
+  }
+
+  function scaleMocks() {
+    Array.prototype.slice.call(document.querySelectorAll('.pw-mock-frame')).forEach(function (frame) {
+      var inner = frame.querySelector('.pw-mock-inner');
+      var stage = frame.closest('.pw-mock-stage');
+      if (!inner) return;
+      var w = frame.clientWidth;
+      if (!w) return;
+      inner.style.transform = 'none';
+      var contentH = inner.scrollHeight || 480;
+      var scale = w / 400;
+      inner.style.transformOrigin = 'top left';
+      inner.style.transform = 'scale(' + scale + ')';
+      if (stage) {
+        stage.style.height = Math.ceil(72 + contentH * scale + 24) + 'px';
+      }
+    });
+  }
+
+  function scaleResponsive() {
+    scaleFlow();
+    scaleMocks();
+  }
+
+  scaleResponsive();
+  window.addEventListener('resize', scaleResponsive);
+  window.addEventListener('load', scaleResponsive);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(scaleResponsive);
+  }
+  setTimeout(scaleResponsive, 50);
+
   var navToggle = document.querySelector('[data-nav-toggle]');
   var navMenu = document.querySelector('.nl');
   function closeNav() {
