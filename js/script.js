@@ -1,20 +1,78 @@
 (function () {
-  var words = ['Autogestión', 'Estrategia', 'Planificación', 'Trading', 'Control', 'Anticipación', 'Claridad'];
+  var i18n = window.PW_I18N || { es: {}, en: {} };
+  var lang = localStorage.getItem('pw-lang') || 'es';
+  if (lang !== 'es' && lang !== 'en') lang = 'es';
+
+  var words = (i18n[lang] && i18n[lang].words) || i18n.es.words || [];
   var wordEl = document.getElementById('pwWord');
   var dotEls = Array.prototype.slice.call(document.querySelectorAll('.pw-worddot'));
   var donutLayers = Array.prototype.slice.call(document.querySelectorAll('.pw-donut-layer'));
   var i = 0;
   var timer = null;
 
+  function t(key) {
+    var pack = i18n[lang] || i18n.es;
+    if (pack[key] != null) return pack[key];
+    if (i18n.es[key] != null) return i18n.es[key];
+    return null;
+  }
+
+  function applyI18n() {
+    document.documentElement.lang = lang;
+
+    Array.prototype.slice.call(document.querySelectorAll('[data-i18n]')).forEach(function (el) {
+      var val = t(el.getAttribute('data-i18n'));
+      if (val == null) return;
+      if (el.tagName === 'TITLE') {
+        document.title = val;
+      } else {
+        el.textContent = val;
+      }
+    });
+
+    Array.prototype.slice.call(document.querySelectorAll('[data-i18n-html]')).forEach(function (el) {
+      var val = t(el.getAttribute('data-i18n-html'));
+      if (val != null) el.innerHTML = val;
+    });
+
+    Array.prototype.slice.call(document.querySelectorAll('[data-i18n-placeholder]')).forEach(function (el) {
+      var val = t(el.getAttribute('data-i18n-placeholder'));
+      if (val != null) el.setAttribute('placeholder', val);
+    });
+
+    Array.prototype.slice.call(document.querySelectorAll('[data-i18n-aria]')).forEach(function (el) {
+      var val = t(el.getAttribute('data-i18n-aria'));
+      if (val != null) el.setAttribute('aria-label', val);
+    });
+
+    Array.prototype.slice.call(document.querySelectorAll('.pw-lang-btn')).forEach(function (btn) {
+      var on = btn.getAttribute('data-lang') === lang;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    words = (i18n[lang] && i18n[lang].words) || i18n.es.words || [];
+    dotEls.forEach(function (dot, k) {
+      if (words[k]) dot.setAttribute('aria-label', words[k]);
+    });
+    render();
+  }
+
+  function setLang(next) {
+    if (next !== 'es' && next !== 'en') return;
+    lang = next;
+    localStorage.setItem('pw-lang', lang);
+    applyI18n();
+  }
+
   function render() {
+    if (!words.length) return;
     var wi = i % words.length;
     var di = i % 3;
 
     if (wordEl) {
       wordEl.textContent = words[wi];
-      // restart the fade-in animation each time the word changes
       wordEl.classList.remove('pw-word');
-      // eslint-disable-next-line no-unused-expressions
       void wordEl.offsetWidth;
       wordEl.classList.add('pw-word');
     }
@@ -44,15 +102,19 @@
     dot.addEventListener('click', function () {
       i = k;
       render();
-      start(); // reset the interval so it doesn't jump right after a manual pick
+      start();
     });
   });
 
-  render();
+  Array.prototype.slice.call(document.querySelectorAll('.pw-lang-btn')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setLang(btn.getAttribute('data-lang'));
+    });
+  });
+
+  applyI18n();
   start();
 
-  // simple mobile nav toggle (menu button only exists on narrow layouts via CSS,
-  // but the markup/behavior is safe to include unconditionally)
   var navToggle = document.querySelector('[data-nav-toggle]');
   var navMenu = document.querySelector('.nl');
   if (navToggle && navMenu) {
@@ -62,8 +124,6 @@
     });
   }
 
-  // mail-capture / CTA forms in this prototype have no backend: prevent a real
-  // submit (which would reload the page) and just give a quick visual confirmation
   Array.prototype.slice.call(document.querySelectorAll('form')).forEach(function (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
