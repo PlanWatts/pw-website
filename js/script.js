@@ -117,10 +117,18 @@
 
   var navToggle = document.querySelector('[data-nav-toggle]');
   var navMenu = document.querySelector('.nl');
+  function closeNav() {
+    if (!navToggle || !navMenu) return;
+    navMenu.classList.remove('pw-nav-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }
   if (navToggle && navMenu) {
     navToggle.addEventListener('click', function () {
       var open = navMenu.classList.toggle('pw-nav-open');
       navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    Array.prototype.slice.call(navMenu.querySelectorAll('a')).forEach(function (link) {
+      link.addEventListener('click', closeNav);
     });
   }
 
