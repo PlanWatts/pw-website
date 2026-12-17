@@ -132,20 +132,24 @@
   }
 
   function scaleMocks() {
-    Array.prototype.slice.call(document.querySelectorAll('.pw-mock-frame')).forEach(function (frame) {
+    var frames = Array.prototype.slice.call(document.querySelectorAll('.pw-mock-frame'));
+    var maxScale = window.innerWidth <= 900 ? 0.82 : 0.78;
+
+    frames.forEach(function (frame) {
       var inner = frame.querySelector('.pw-mock-inner');
-      var stage = frame.closest('.pw-mock-stage');
       if (!inner) return;
       var w = frame.clientWidth;
       if (!w) return;
       inner.style.transform = 'none';
+      frame.style.height = 'auto';
+      frame.style.minHeight = '';
       var contentH = inner.scrollHeight || 480;
-      var scale = w / 400;
+      var scale = Math.min(maxScale, w / 400);
+      var visualW = 400 * scale;
       inner.style.transformOrigin = 'top left';
       inner.style.transform = 'scale(' + scale + ')';
-      if (stage) {
-        stage.style.height = Math.ceil(72 + contentH * scale + 24) + 'px';
-      }
+      inner.style.marginLeft = Math.max(0, (w - visualW) / 2) + 'px';
+      frame.style.height = Math.ceil(contentH * scale) + 'px';
     });
   }
 
