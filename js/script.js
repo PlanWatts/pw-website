@@ -183,9 +183,91 @@
     });
   }
 
-  Array.prototype.slice.call(document.querySelectorAll('form')).forEach(function (form) {
+  var LEAD_ENDPOINT = 'https://formsubmit.co/ajax/marketing@planwatts.ai';
+  var intentCopy = {
+    strategy: {
+      es: 'ha pedido más información / la estrategia de Planwatts',
+      en: 'requested more information / the Planwatts strategy'
+    },
+    pdf: {
+      es: 'ha pedido el PDF con la estrategia de Planwatts',
+      en: 'requested the Planwatts strategy PDF'
+    },
+    demo: {
+      es: 'ha pedido una demo / más información de Planwatts',
+      en: 'requested a demo / more information about Planwatts'
+    }
+  };
+
+  function setFormStatus(form, key, kind) {
+    var status = form.querySelector('.pw-form-status');
+    if (!status) return;
+    var msg = t(key) || '';
+    status.hidden = !msg;
+    status.textContent = msg;
+    status.className = 'pw-form-status' + (kind ? ' is-' + kind : '');
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll('.pw-nlform')).forEach(function (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+
+      var emailInput = form.querySelector('input[type="email"]');
+      var honeyInput = form.querySelector('input[name="_honey"]');
+      var button = form.querySelector('button[type="submit"]');
+      var email = emailInput && emailInput.value.trim();
+      if (honeyInput && honeyInput.value) return;
+      if (!email || !emailInput.checkValidity()) {
+        if (emailInput) emailInput.reportValidity();
+        return;
+      }
+
+      var intent = form.getAttribute('data-intent') || 'demo';
+      var copy = intentCopy[intent] || intentCopy.demo;
+      var actionLabel = copy[lang] || copy.es;
+      var ctaLabel = button ? button.textContent.replace(/\s+/g, ' ').trim() : intent;
+
+      if (button) button.disabled = true;
+      setFormStatus(form, 'form.sending', 'pending');
+
+      fetch(LEAD_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          email: email,
+          _replyto: email,
+          _subject: 'Nueva solicitud web Planwatts · ' + email,
+          mensaje:
+            email +
+            ' ' +
+            actionLabel +
+            '.\n\nCTA: ' +
+            ctaLabel +
+            '\nIdioma: ' +
+            lang +
+            '\nOrigen: ' +
+            window.location.href
+        })
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('send_failed');
+          return res.json().catch(function () {
+            return {};
+          });
+        })
+        .then(function () {
+          setFormStatus(form, 'form.success', 'ok');
+          form.reset();
+        })
+        .catch(function () {
+          setFormStatus(form, 'form.error', 'err');
+        })
+        .finally(function () {
+          if (button) button.disabled = false;
+        });
     });
   });
 })();

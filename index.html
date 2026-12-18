@@ -6,7 +6,7 @@
 <title data-i18n="meta.title">Planwatts · Versión definitiva Dani</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 
@@ -55,9 +55,11 @@
 <p class="t-lead" data-i18n-html="problem.p4"><span class="mk" style="color: rgb(16, 20, 15)">Ahora tú también puedes hacerlo</span>, sin necesidad de tener un equipo de traders profesionales.</p>
 <div class="pw-nlrow" style="display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;padding:40px 0;border-top:1px solid rgba(16,20,15,0.1);border-bottom:1px solid rgba(16,20,15,0.1);margin-top:32px">
 <p class="t-h3" style="flex:1 1 380px;max-width:520px;font-weight:600" data-i18n="nl1.title">Descubre la estrategia secreta que usan los traders profesionales para venderte a ti la energía</p>
-<form class="pw-nlform" onsubmit="return false" style="flex:0 1 340px;display:flex;flex-direction:column;gap:12px;margin:0">
-<input type="email" data-i18n-placeholder="email.ph" data-i18n-aria="email.aria" placeholder="Tu mail corporativo aquí" aria-label="Tu mail corporativo" style="box-sizing:border-box;width:100%;min-height:52px;padding:0 24px;border-radius:999px;border:1.5px solid rgba(16,20,15,0.14);background:#FFFFFF;font:400 16px Outfit,system-ui,sans-serif;color:#10140F;text-align:center;outline:none">
+<form class="pw-nlform" data-intent="strategy" style="flex:0 1 340px;display:flex;flex-direction:column;gap:12px;margin:0">
+<input type="email" name="email" required autocomplete="email" data-i18n-placeholder="email.ph" data-i18n-aria="email.aria" placeholder="Tu mail corporativo aquí" aria-label="Tu mail corporativo" style="box-sizing:border-box;width:100%;min-height:52px;padding:0 24px;border-radius:999px;border:1.5px solid rgba(16,20,15,0.14);background:#FFFFFF;font:400 16px Outfit,system-ui,sans-serif;color:#10140F;text-align:center;outline:none">
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="pw-hp">
 <button type="submit" class="pw-pill" style="width:100%;min-height:52px;justify-content:center;border:0;cursor:pointer;font-family:inherit"><span data-i18n="nl1.cta">Quiero la estrategia</span> <span class="pw-arr" style="display:inline-block">→</span></button>
+<p class="pw-form-status" role="status" aria-live="polite" hidden></p>
 </form>
 </div>
 </div>
@@ -113,9 +115,11 @@
 <div class="n" style="padding:0 0 120px">
 <div class="pw-nlrow" style="display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;padding:40px 0;border-top:1px solid rgba(16,20,15,0.1);border-bottom:1px solid rgba(16,20,15,0.1)">
 <p class="t-h3" style="flex:1 1 380px;max-width:520px;font-weight:600" data-i18n="nl2.title">Accede a la estrategia secreta por la que un trader profesional te haría pagar miles de euros</p>
-<form class="pw-nlform" onsubmit="return false" style="flex:0 1 340px;display:flex;flex-direction:column;gap:12px;margin:0">
-<input type="email" data-i18n-placeholder="email.ph" data-i18n-aria="email.aria" placeholder="Tu mail corporativo aquí" aria-label="Tu mail corporativo" style="box-sizing:border-box;width:100%;min-height:52px;padding:0 24px;border-radius:999px;border:1.5px solid rgba(16,20,15,0.14);background:#FFFFFF;font:400 16px Outfit,system-ui,sans-serif;color:#10140F;text-align:center;outline:none">
+<form class="pw-nlform" data-intent="strategy" style="flex:0 1 340px;display:flex;flex-direction:column;gap:12px;margin:0">
+<input type="email" name="email" required autocomplete="email" data-i18n-placeholder="email.ph" data-i18n-aria="email.aria" placeholder="Tu mail corporativo aquí" aria-label="Tu mail corporativo" style="box-sizing:border-box;width:100%;min-height:52px;padding:0 24px;border-radius:999px;border:1.5px solid rgba(16,20,15,0.14);background:#FFFFFF;font:400 16px Outfit,system-ui,sans-serif;color:#10140F;text-align:center;outline:none">
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="pw-hp">
 <button type="submit" class="pw-pill" style="width:100%;min-height:52px;justify-content:center;border:0;cursor:pointer;font-family:inherit"><span data-i18n="nl2.cta">Envíame la estrategia</span> <span class="pw-arr" style="display:inline-block">→</span></button>
+<p class="pw-form-status" role="status" aria-live="polite" hidden></p>
 </form>
 </div>
 </div>
@@ -135,9 +139,11 @@
 <div class="n" style="padding:0 0 120px">
 <div class="pw-nlrow" style="display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;padding:40px 0;border-top:1px solid rgba(16,20,15,0.1);border-bottom:1px solid rgba(16,20,15,0.1)">
 <p class="t-h3" style="flex:1 1 380px;max-width:520px;font-weight:600" data-i18n="nl3.title">Descárgate el PDF con la estrategia que los traders de energía no publican en internet</p>
-<form class="pw-nlform" onsubmit="return false" style="flex:0 1 340px;display:flex;flex-direction:column;gap:12px;margin:0">
-<input type="email" data-i18n-placeholder="email.ph" data-i18n-aria="email.aria" placeholder="Tu mail corporativo aquí" aria-label="Tu mail corporativo" style="box-sizing:border-box;width:100%;min-height:52px;padding:0 24px;border-radius:999px;border:1.5px solid rgba(16,20,15,0.14);background:#FFFFFF;font:400 16px Outfit,system-ui,sans-serif;color:#10140F;text-align:center;outline:none">
+<form class="pw-nlform" data-intent="pdf" style="flex:0 1 340px;display:flex;flex-direction:column;gap:12px;margin:0">
+<input type="email" name="email" required autocomplete="email" data-i18n-placeholder="email.ph" data-i18n-aria="email.aria" placeholder="Tu mail corporativo aquí" aria-label="Tu mail corporativo" style="box-sizing:border-box;width:100%;min-height:52px;padding:0 24px;border-radius:999px;border:1.5px solid rgba(16,20,15,0.14);background:#FFFFFF;font:400 16px Outfit,system-ui,sans-serif;color:#10140F;text-align:center;outline:none">
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="pw-hp">
 <button type="submit" class="pw-pill" style="width:100%;min-height:52px;justify-content:center;border:0;cursor:pointer;font-family:inherit"><span data-i18n="nl3.cta">Quiero el PDF</span> <span class="pw-arr" style="display:inline-block">→</span></button>
+<p class="pw-form-status" role="status" aria-live="polite" hidden></p>
 </form>
 </div>
 </div>
@@ -169,9 +175,11 @@
 <div class="n">
 <div class="pw-nlrow" style="display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;padding:40px 0;border-top:1px solid rgba(16,20,15,0.1);border-bottom:1px solid rgba(16,20,15,0.1)">
 <p class="t-h3" style="flex:1 1 380px;max-width:520px;font-weight:600" data-i18n="nl4.title">Descubre la estrategia prohibida con la que los traders se bloquean el riesgo de mercado</p>
-<form class="pw-nlform" onsubmit="return false" style="flex:0 1 340px;display:flex;flex-direction:column;gap:12px;margin:0">
-<input type="email" data-i18n-placeholder="email.ph" data-i18n-aria="email.aria" placeholder="Tu mail corporativo aquí" aria-label="Tu mail corporativo" style="box-sizing:border-box;width:100%;min-height:52px;padding:0 24px;border-radius:999px;border:1.5px solid rgba(16,20,15,0.14);background:#FFFFFF;font:400 16px Outfit,system-ui,sans-serif;color:#10140F;text-align:center;outline:none">
+<form class="pw-nlform" data-intent="demo" style="flex:0 1 340px;display:flex;flex-direction:column;gap:12px;margin:0">
+<input type="email" name="email" required autocomplete="email" data-i18n-placeholder="email.ph" data-i18n-aria="email.aria" placeholder="Tu mail corporativo aquí" aria-label="Tu mail corporativo" style="box-sizing:border-box;width:100%;min-height:52px;padding:0 24px;border-radius:999px;border:1.5px solid rgba(16,20,15,0.14);background:#FFFFFF;font:400 16px Outfit,system-ui,sans-serif;color:#10140F;text-align:center;outline:none">
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="pw-hp">
 <button type="submit" class="pw-pill" style="width:100%;min-height:52px;justify-content:center;border:0;cursor:pointer;font-family:inherit"><span data-i18n="nl4.cta">Quiero la estrategia</span> <span class="pw-arr" style="display:inline-block">→</span></button>
+<p class="pw-form-status" role="status" aria-live="polite" hidden></p>
 </form>
 </div>
 </div>
@@ -208,6 +216,6 @@
 </x-dc>
 
 <script src="js/i18n.js"></script>
-<script src="js/script.js?v=6"></script>
+<script src="js/script.js?v=7"></script>
 </body>
 </html>

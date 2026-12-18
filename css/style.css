@@ -43,6 +43,12 @@ summary{list-style:none;display:flex;justify-content:space-between;align-items:c
 @media (prefers-reduced-motion:reduce){.pw-mesh,.pw-meshb,.pw-word,.pw-draw,.pw-dash,.pw-ring,.pw-heart,.pw-ripple,.pw-bolt,.pw-fibers,.pw-flow path,.pw-flow-in path,.pw-flow-fast path{animation:none}}
 .pw-prom .t-h2{font-size:48px;letter-spacing:-1.3px}.pw-prom .t-h3{font-size:30px}.pw-prom .t-lead{font-size:22px}
 button.pw-pill:hover{background:#F6E2A0;color:#10140F}.pw-nlform input:focus{border-color:#10140F}.pw-nlform input::placeholder{color:#7A827C}
+.pw-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.pw-form-status{margin:0;font-size:14px;line-height:1.4;text-align:center;color:#4A524C}
+.pw-form-status.is-ok{color:#3E8E6B}
+.pw-form-status.is-err{color:#A33B3B}
+.pw-form-status.is-pending{color:#7A827C}
+.pw-nlform button[disabled]{opacity:.65;cursor:wait}
 .pw-nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:8px;align-items:center;justify-content:center;flex-direction:column;gap:4px;min-width:40px;min-height:40px}
 .pw-nav-toggle span{display:block;width:20px;height:2px;background:#10140F;border-radius:2px;transition:transform .2s,opacity .2s}
 .pw-nav-cta{display:none}
