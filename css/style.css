@@ -40,7 +40,6 @@ summary{list-style:none;display:flex;justify-content:space-between;align-items:c
 @keyframes pwWord{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.pw-word{animation:pwWord .5s ease-out}
 @keyframes pwDraw{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}.pw-draw{stroke-dasharray:900;animation:pwDraw 3.5s ease-out infinite alternate}
 @keyframes pwBeat{0%,100%{transform:scale(1)}12%{transform:scale(1.035)}24%{transform:scale(1)}36%{transform:scale(1.02)}60%{transform:scale(1)}}@keyframes pwHalo{0%,100%{box-shadow:0 30px 70px rgba(16,20,15,.18),0 0 0 0 rgba(246,226,160,0)}12%{box-shadow:0 30px 70px rgba(16,20,15,.18),0 0 0 6px rgba(246,226,160,.95),0 0 60px 18px rgba(246,226,160,.75)}30%{box-shadow:0 30px 70px rgba(16,20,15,.18),0 0 0 3px rgba(246,226,160,.6),0 0 40px 8px rgba(246,226,160,.4)}36%{box-shadow:0 30px 70px rgba(16,20,15,.18),0 0 0 5px rgba(246,226,160,.85),0 0 50px 14px rgba(246,226,160,.6)}70%{box-shadow:0 30px 70px rgba(16,20,15,.18),0 0 0 0 rgba(246,226,160,0)}}.pw-heart{animation:pwBeat 1.4s ease-in-out infinite,pwHalo 1.4s ease-in-out infinite;will-change:transform}@keyframes pwRipple{0%{transform:scale(.92);opacity:.55}70%,100%{transform:scale(1.28);opacity:0}}.pw-ripple{opacity:0;border-radius:44% 56% 52% 48%/48% 42% 58% 52%;animation:pwRipple 1.4s ease-out infinite both,pwBlob 10s ease-in-out infinite}@keyframes pwBolt{0%,100%{filter:drop-shadow(0 0 0 rgba(246,226,160,0))}12%{filter:drop-shadow(0 0 10px rgba(246,226,160,.95))}}.pw-bolt{animation:pwBolt 1.4s ease-in-out infinite;transform-origin:center}@keyframes pwSway{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-10px) scaleY(1.08)}}.pw-fibers{animation:pwSway 9s ease-in-out infinite;transform-origin:50% 50%}
-@media (prefers-reduced-motion:reduce){.pw-mesh,.pw-meshb,.pw-word,.pw-draw,.pw-dash,.pw-ring,.pw-heart,.pw-ripple,.pw-bolt,.pw-fibers,.pw-flow path,.pw-flow-in path,.pw-flow-fast path{animation:none}}
 .pw-prom .t-h2{font-size:48px;letter-spacing:-1.3px}.pw-prom .t-h3{font-size:30px}.pw-prom .t-lead{font-size:22px}
 button.pw-pill:hover{background:#F6E2A0;color:#10140F}.pw-nlform input:focus{border-color:#10140F}.pw-nlform input::placeholder{color:#7A827C}
 .pw-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
@@ -59,6 +58,7 @@ button.pw-pill:hover{background:#F6E2A0;color:#10140F}.pw-nlform input:focus{bor
 .pw-lang-btn.is-active:hover{background:#2A312B;color:#FFFFFF}
 .pw-wm{display:inline-block;height:.863em;width:4.27em;vertical-align:-.193em;fill:currentColor}
 .pw-wm-ai{width:.811em}
+@keyframes pwChart{from{transform:translateX(-300px)}to{transform:translateX(0)}}.pw-chart-run{animation:pwChart 9s linear infinite}
 .pw-setup{position:relative}
 .pw-step{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#FFFFFF;border:1.5px solid rgba(16,20,15,0.1);transition:border-color .3s}
 .pw-step.is-done{border-color:#80D1AB}
@@ -78,6 +78,7 @@ button.pw-pill:hover{background:#F6E2A0;color:#10140F}.pw-nlform input:focus{bor
 .pw-cursor.is-click svg{transform:scale(.8)}
 .pw-cursor.is-click:before{animation:pwClick .45s ease-out}
 @keyframes pwClick{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.5)}}
+@media (prefers-reduced-motion:reduce){.pw-chart-run,.pw-mesh,.pw-meshb,.pw-word,.pw-draw,.pw-dash,.pw-ring,.pw-heart,.pw-ripple,.pw-bolt,.pw-fibers,.pw-flow path,.pw-flow-in path,.pw-flow-fast path{animation:none}}
 @media (max-width:1100px){
   .pw-prod{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:16px}
   .pw-mock-frame{max-width:320px}
