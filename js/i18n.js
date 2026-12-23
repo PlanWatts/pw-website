@@ -1,6 +1,6 @@
 window.PW_I18N = {
   es: {
-    'meta.title': 'Planwatts · Versión definitiva Dani',
+    'meta.title': 'Planwatts V17',
     'nav.strategy': 'Estrategia',
     'nav.how': 'Cómo funciona',
     'nav.faq': 'Preguntas',
@@ -27,7 +27,7 @@ window.PW_I18N = {
     'words.label': 'Conceptos',
     'words.lead': 'Lo que los neobancos hicieron con la banca tradicional, Planwatts lo hace con la compra de energía: <span class="mk">las herramientas de profesionales, en tus manos</span>.',
     'sol.h2': '¿Y cómo lo hacemos?',
-    'sol.lead': 'Nuestra plataforma cruza tu consumo, tu contrato y tu presupuesto con lo que está pasando en el mercado. <br><br>Y te devuelve algo muy concreto: <br><br>Formas diferentes de como comprar mejor tu energía. <br>Basadas en <span class="mk">estrategias de traders profesionales</span>.',
+    'sol.lead': 'Nuestra plataforma cruza tu consumo, tu contrato y tu presupuesto con lo que está pasando en el mercado. <br><br>Y te devuelve algo muy concreto: <br><br>Formas diferentes de comprar mejor tu energía. <br>Basadas en <span class="mk">estrategias de traders profesionales</span>.',
     'flow.contracts': 'Tus contratos',
     'flow.consumption': 'Tus consumos',
     'flow.budget': 'Tu presupuesto',
@@ -107,14 +107,14 @@ window.PW_I18N = {
     'faq.5.a': 'Nada, los datos ya los tienes. Pero no tiene sentido que te pongas a comprar energía como un trader profesional si te gastas menos de 100.000 € al año en energía.',
     'faq.5.a2': 'Tampoco si no te puedes permitir tener una herramienta que te cubra un riesgo tan enorme por al menos 6.000 € anuales.',
     'decide.h2': 'Take control of your energy portfolio',
-    'decide.p': '¿Prefieres hablar directamente? Escríbe a Manuela o a Inés.<br><a href="mailto:mcuadros@planwatts.ai">mcuadros@planwatts.ai</a> &amp; <a href="mailto:icullia@planwatts.ai">icullia@planwatts.ai</a>&nbsp;',
-    'footer.copy': '© 2026 Planwatts · Planificación de la compra de gas para la industria',
+    'decide.p': '¿Prefieres hablar directamente? Escribe a Manuela o a Inés.<br><a href="mailto:mcuadros@planwatts.ai">mcuadros@planwatts.ai</a> &amp; <a href="mailto:icullia@planwatts.ai">icullia@planwatts.ai</a>&nbsp;',
+    'footer.copy': '© 2026 Planwatts',
     'footer.privacy': 'Privacidad',
     'footer.legal': 'Aviso legal',
     'words': ['Autogestión', 'Estrategia', 'Planificación', 'Trading', 'Control', 'Anticipación', 'Claridad']
   },
   en: {
-    'meta.title': 'Planwatts · Definitive version Dani',
+    'meta.title': 'Planwatts V17',
     'nav.strategy': 'Strategy',
     'nav.how': 'How it works',
     'nav.faq': 'FAQ',
@@ -222,7 +222,7 @@ window.PW_I18N = {
     'faq.5.a2': 'Nor if you can’t afford a tool that covers such a huge risk for at least €6,000 a year.',
     'decide.h2': 'Take control of your energy portfolio',
     'decide.p': 'Prefer to talk directly? Write to Manuela or Inés.<br><a href="mailto:mcuadros@planwatts.ai">mcuadros@planwatts.ai</a> &amp; <a href="mailto:icullia@planwatts.ai">icullia@planwatts.ai</a>&nbsp;',
-    'footer.copy': '© 2026 Planwatts · Gas purchasing planning for industry',
+    'footer.copy': '© 2026 Planwatts',
     'footer.privacy': 'Privacy',
     'footer.legal': 'Legal notice',
     'words': ['Self-management', 'Strategy', 'Planning', 'Trading', 'Control', 'Anticipation', 'Clarity']
