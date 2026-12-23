@@ -58,6 +58,44 @@ button.pw-pill:hover{background:#F6E2A0;color:#10140F}.pw-nlform input:focus{bor
 .pw-lang-btn.is-active:hover{background:#2A312B;color:#FFFFFF}
 .pw-wm{display:inline-block;height:.863em;width:4.27em;vertical-align:-.193em;fill:currentColor}
 .pw-wm-ai{width:.811em}
+.pw-fluid{position:absolute;inset:0;pointer-events:none}
+body>div{overflow:clip}
+/* Closing halos: yellow stays close to a small restless green, brushes it, and green calms down and grows */
+.pw-st-g,.pw-st-y{position:absolute;top:0;height:100%;will-change:transform,opacity}
+.pw-st-g{left:0;width:50%;transform:translate(20%,0) scale(1.2,1.08);animation:pwStoryG 12s infinite}
+.pw-st-y{left:33%;width:34%;transform:translate(84%,0);animation:pwStoryY 12s infinite}
+.pw-fluid i{position:absolute;border-radius:50%;filter:blur(20px)}
+.pw-st-g i:first-child,.pw-st-y i:first-child{inset:0;animation:pwBlobA 5s ease-in-out infinite}
+.pw-st-g i:last-child,.pw-st-y i:last-child{left:22%;top:20%;width:56%;height:60%;animation:pwBlobB 4s ease-in-out infinite}
+.pw-st-g i:first-child{background:radial-gradient(closest-side,rgba(128,209,171,.36),rgba(128,209,171,0))}
+.pw-st-g i:last-child{background:radial-gradient(closest-side,rgba(128,209,171,.16),rgba(128,209,171,0))}
+.pw-st-y i:first-child{background:radial-gradient(closest-side,rgba(246,226,160,.5),rgba(246,226,160,0))}
+.pw-st-y i:last-child{background:radial-gradient(closest-side,rgba(246,226,160,.2),rgba(246,226,160,0))}
+@keyframes pwBlobA{0%,100%{transform:rotate(0) scale(1,1)}25%{transform:rotate(7deg) scale(1.06,.86)}50%{transform:rotate(-3deg) scale(.92,1.08)}75%{transform:rotate(-7deg) scale(1.05,.88)}}
+@keyframes pwBlobB{0%,100%{transform:translate(-24%,-16%)}25%{transform:translate(20%,-22%) scale(1.15,.85)}50%{transform:translate(26%,18%) scale(.9,1.15)}75%{transform:translate(-20%,22%)}}
+@keyframes pwStoryG{
+0%,100%{transform:translate(6%,0) scale(.5,.58);opacity:.85;animation-timing-function:ease-in-out}
+6%{transform:translate(-4%,-12%) scale(.58,.48)}
+12%{transform:translate(12%,12%) scale(.44,.62)}
+18%{transform:translate(-2%,12%) scale(.58,.5)}
+24%{transform:translate(12%,-10%) scale(.46,.6)}
+31%{transform:translate(4%,2%) scale(.54,.54);opacity:.85}
+38%{transform:translate(8%,0) scale(.5,.58);animation-timing-function:ease-out}
+41%{transform:translate(4%,0) scale(.44,.66);opacity:.9;animation-timing-function:cubic-bezier(.3,0,.2,1)}
+56%{transform:translate(21%,0) scale(1.28,1.14);opacity:1;animation-timing-function:ease-in-out}
+66%{transform:translate(20%,0) scale(1.18,1.06)}
+76%{transform:translate(21%,0) scale(1.24,1.12)}
+86%{transform:translate(20%,0) scale(1.18,1.06);opacity:1;animation-timing-function:ease-in-out}}
+@keyframes pwStoryY{
+0%,100%{transform:translate(62%,0);animation-timing-function:ease-in-out}
+12%{transform:translate(70%,-7%) scale(1.05,.95)}
+24%{transform:translate(60%,6%) scale(.96,1.05)}
+31%{transform:translate(66%,0);animation-timing-function:cubic-bezier(.5,0,.3,1)}
+40%{transform:translate(14%,0) scale(1.06,.94);animation-timing-function:cubic-bezier(.3,0,.2,1)}
+56%{transform:translate(87%,0);animation-timing-function:ease-in-out}
+66%{transform:translate(82%,-4%) scale(1.04,.97)}
+76%{transform:translate(87%,3%) scale(.98,1.03)}
+86%{transform:translate(83%,0);animation-timing-function:ease-in-out}}
 @keyframes pwChart{from{transform:translateX(-300px)}to{transform:translateX(0)}}.pw-chart-run{animation:pwChart 9s linear infinite}
 .pw-setup{position:relative}
 .pw-step{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#FFFFFF;border:1.5px solid rgba(16,20,15,0.1);transition:border-color .3s}
@@ -78,7 +116,7 @@ button.pw-pill:hover{background:#F6E2A0;color:#10140F}.pw-nlform input:focus{bor
 .pw-cursor.is-click svg{transform:scale(.8)}
 .pw-cursor.is-click:before{animation:pwClick .45s ease-out}
 @keyframes pwClick{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.5)}}
-@media (prefers-reduced-motion:reduce){.pw-chart-run,.pw-mesh,.pw-meshb,.pw-word,.pw-draw,.pw-dash,.pw-ring,.pw-heart,.pw-ripple,.pw-bolt,.pw-fibers,.pw-flow path,.pw-flow-in path,.pw-flow-fast path{animation:none}}
+@media (prefers-reduced-motion:reduce){.pw-fluid i,.pw-st-g i:first-child,.pw-st-g i:last-child,.pw-st-y i:first-child,.pw-st-y i:last-child,.pw-st-g,.pw-st-y,.pw-chart-run,.pw-mesh,.pw-meshb,.pw-word,.pw-draw,.pw-dash,.pw-ring,.pw-heart,.pw-ripple,.pw-bolt,.pw-fibers,.pw-flow path,.pw-flow-in path,.pw-flow-fast path{animation:none}}
 @media (max-width:1100px){
   .pw-prod{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:16px}
   .pw-mock-frame{max-width:320px}
