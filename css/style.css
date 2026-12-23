@@ -57,6 +57,25 @@ button.pw-pill:hover{background:#F6E2A0;color:#10140F}.pw-nlform input:focus{bor
 .pw-lang-btn:hover{color:#10140F}
 .pw-lang-btn.is-active{background:#10140F;color:#FFFFFF}
 .pw-lang-btn.is-active:hover{background:#2A312B;color:#FFFFFF}
+.pw-setup{position:relative}
+.pw-step{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#FFFFFF;border:1.5px solid rgba(16,20,15,0.1);transition:border-color .3s}
+.pw-step.is-done{border-color:#80D1AB}
+.pw-step-ic{flex:none;box-sizing:border-box;width:24px;height:24px;border-radius:50%;border:1.5px dashed rgba(16,20,15,0.25);display:flex;align-items:center;justify-content:center;transition:background .3s,border-color .3s}
+.pw-step-ic svg{flex:none;opacity:0;transform:scale(.3);transition:opacity .2s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.pw-step.is-done .pw-step-ic{background:#80D1AB;border-color:#80D1AB;border-style:solid}
+.pw-step.is-done .pw-step-ic svg{opacity:1;transform:none}
+.pw-step-st{display:grid;justify-items:end;font-size:11px;font-weight:500}
+.pw-step-st>span{grid-area:1/1;border-radius:999px;padding:3px 8px;transition:opacity .25s}
+.pw-st-pend{color:#7A827C;background:rgba(16,20,15,0.05)}
+.pw-st-done{color:#3E8E6B;background:rgba(128,209,171,0.2);opacity:0}
+.pw-step.is-done .pw-st-pend{opacity:0}
+.pw-step.is-done .pw-st-done{opacity:1}
+.pw-cursor{position:absolute;left:0;top:0;width:26px;height:26px;opacity:0;pointer-events:none;transition:transform .8s cubic-bezier(.45,.05,.25,1),opacity .3s}
+.pw-cursor svg{position:relative;display:block;transform-origin:5px 3px;transition:transform .14s;filter:drop-shadow(0 2px 4px rgba(16,20,15,.25))}
+.pw-cursor:before{content:"";position:absolute;left:-9px;top:-11px;width:28px;height:28px;border-radius:50%;background:rgba(128,209,171,.6);opacity:0;transform:scale(.3)}
+.pw-cursor.is-click svg{transform:scale(.8)}
+.pw-cursor.is-click:before{animation:pwClick .45s ease-out}
+@keyframes pwClick{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.5)}}
 @media (max-width:1100px){
   .pw-prod{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:16px}
   .pw-mock-frame{max-width:320px}

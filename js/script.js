@@ -166,6 +166,69 @@
   }
   setTimeout(scaleResponsive, 50);
 
+  // "Crea tu cuenta" mock: a cursor completes the three steps in a loop
+  (function () {
+    var box = document.querySelector('.pw-setup');
+    var cursor = box && box.querySelector('.pw-cursor');
+    if (!cursor) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    var steps = Array.prototype.slice.call(box.querySelectorAll('.pw-step'));
+    var pending = [];
+
+    function at(ms, fn) {
+      pending.push(setTimeout(fn, ms));
+    }
+
+    function moveTo(x, y) {
+      cursor.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    }
+
+    function stop() {
+      pending.forEach(clearTimeout);
+      pending = [];
+      cursor.classList.remove('is-click');
+    }
+
+    function play() {
+      stop();
+      steps.forEach(function (step) {
+        step.classList.remove('is-done');
+      });
+      moveTo(250, box.offsetHeight - 34);
+      at(500, function () {
+        cursor.style.opacity = '1';
+      });
+      steps.forEach(function (step, k) {
+        var start = 900 + k * 1700;
+        at(start, function () {
+          var icon = step.querySelector('.pw-step-ic');
+          moveTo(icon.offsetLeft + 7, icon.offsetTop + 9);
+        });
+        at(start + 900, function () {
+          cursor.classList.add('is-click');
+          step.classList.add('is-done');
+        });
+        at(start + 1350, function () {
+          cursor.classList.remove('is-click');
+        });
+      });
+      var end = 900 + steps.length * 1700;
+      at(end, function () {
+        cursor.style.opacity = '0';
+      });
+      at(end + 1600, play);
+    }
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        if (entries[entries.length - 1].isIntersecting) play();
+        else stop();
+      }, { threshold: 0.3 }).observe(box);
+    } else {
+      play();
+    }
+  })();
+
   var navToggle = document.querySelector('[data-nav-toggle]');
   var navMenu = document.querySelector('.nl');
   function closeNav() {
@@ -225,13 +288,22 @@
       var intent = form.getAttribute('data-intent') || 'demo';
       var copy = intentCopy[intent] || intentCopy.demo;
       var actionLabel = copy[lang] || copy.es;
+      var titleEl = form.parentNode.querySelector('[data-i18n$=".title"]');
+      var formTitle = titleEl ? titleEl.textContent.trim() : '';
       var ctaLabel = button ? button.textContent.replace(/\s+/g, ' ').trim() : intent;
 
       if (button) button.disabled = true;
       setFormStatus(form, 'form.sending', 'pending');
 
+      // FormSubmit sometimes takes ~30s to answer although the email is delivered
+      var abort = window.AbortController ? new AbortController() : null;
+      var abortTimer = setTimeout(function () {
+        if (abort) abort.abort();
+      }, 90000);
+
       fetch(LEAD_ENDPOINT, {
         method: 'POST',
+        signal: abort ? abort.signal : undefined,
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json'
@@ -244,7 +316,9 @@
             email +
             ' ' +
             actionLabel +
-            '.\n\nCTA: ' +
+            '.\n\nFormulario: ' +
+            formTitle +
+            '\nCTA: ' +
             ctaLabel +
             '\nIdioma: ' +
             lang +
@@ -254,11 +328,11 @@
       })
         .then(function (res) {
           if (!res.ok) throw new Error('send_failed');
-          return res.json().catch(function () {
-            return {};
-          });
+          return res.json();
         })
-        .then(function () {
+        .then(function (data) {
+          // FormSubmit can answer 200 with success "false" (e.g. address not activated yet)
+          if (!data || String(data.success) !== 'true') throw new Error('send_rejected');
           setFormStatus(form, 'form.success', 'ok');
           form.reset();
         })
@@ -266,6 +340,7 @@
           setFormStatus(form, 'form.error', 'err');
         })
         .finally(function () {
+          clearTimeout(abortTimer);
           if (button) button.disabled = false;
         });
     });
