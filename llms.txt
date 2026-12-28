@@ -1,0 +1,26 @@
+# Planwatts
+
+> Software para que empresas e industrias compren gas y electricidad con estrategias de traders profesionales.
+
+Planwatts cruza contratos, consumos y presupuesto con datos de mercado y recomienda cómo comprar energía para controlar el presupuesto y protegerse de la volatilidad. No vende energía: el cliente sigue con su comercializadora.
+
+Sitio: https://www.planwatts.ai/
+Idioma principal: español
+Público: empresas e industrias con un consumo relevante de gas y electricidad
+
+## Páginas
+
+- [Inicio](https://www.planwatts.ai/): qué es Planwatts, cómo funciona, el producto y preguntas frecuentes
+- [Cómo funciona](https://www.planwatts.ai/#como): cuenta, portfolios personalizados y elección de estrategia
+- [Preguntas frecuentes](https://www.planwatts.ai/#faq): qué es Planwatts, comercializadora, asesor, cómo empezar e inversión
+- [Contacto](https://www.planwatts.ai/#decide): Manuela (mcuadros@planwatts.ai) e Inés (icullia@planwatts.ai)
+
+## Qué es Planwatts
+
+Planwatts es un software para empresas e industrias con un consumo relevante de gas y electricidad. Cruza tus contratos, consumos y presupuesto con datos de mercado y te recomienda estrategias de compra para controlar el presupuesto y protegerte de la volatilidad. No vende energía: sigues con tu comercializadora.
+
+## Contacto
+
+- Web: https://www.planwatts.ai/
+- Email: mcuadros@planwatts.ai
+- Email: icullia@planwatts.ai
